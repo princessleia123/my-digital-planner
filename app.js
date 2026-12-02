@@ -56,7 +56,10 @@ function renderAssignments() {
             ${missed ? '<span class="missed-note">Missed — AI will move it to another time.</span>' : ""}
           </div>
         </div>
-        <button class="small-button" data-action="toggle" data-id="${escapeHtml(assignment.id)}" type="button">${missed ? "Unmark missed" : done ? "Mark open" : "Mark missed"}</button>
+        <div class="assignment-actions">
+          <label class="complete-control"><input data-action="complete" data-id="${escapeHtml(assignment.id)}" type="checkbox" aria-label="Mark ${escapeHtml(assignment.title)} complete"> Completed</label>
+          <button class="small-button" data-action="toggle" data-id="${escapeHtml(assignment.id)}" type="button">${missed ? "Unmark missed" : done ? "Mark open" : "Mark missed"}</button>
+        </div>
       </article>`;
   }).join("");
 }
@@ -117,7 +120,15 @@ assignmentList.addEventListener("click", (event) => {
 
 assignmentList.addEventListener("change", (event) => {
   const input = event.target.closest("input[data-action=\"minutes\"]");
-  if (!input) return;
+  if (!input) {
+    const completed = event.target.closest("input[data-action=\"complete\"]");
+    if (!completed || !completed.checked) return;
+    planner.assignments = planner.assignments.filter((item) => item.id !== completed.dataset.id);
+    save();
+    renderAssignments();
+    renderSchedule();
+    return;
+  }
   const assignment = planner.assignments.find((item) => item.id === input.dataset.id);
   const minutes = Number(input.value);
   if (!assignment || !Number.isFinite(minutes) || minutes < 5 || minutes > 240) {
