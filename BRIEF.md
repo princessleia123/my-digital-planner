@@ -45,6 +45,7 @@ Children’s privacy: Some users may be under 13. Their names, voices, photos, o
 - Facts it must use: What the student tells them (what their schedule is and their assignments)
 - Rules it must follow: Do not guess if the student says something vague
 - How to answer: They should ask all the details about the assignment and it should not be too long.
+- If asked to break a big project into smaller steps, give a short numbered list, use the student's dates and available times, and ask before guessing anything missing.
 
 ## Version 1 boundary
 

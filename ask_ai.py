@@ -45,6 +45,8 @@ def ask_ai(student_request):
             "Use each assignment's minutes value as the student's estimate for how long it takes; "
             "do not choose or change that duration. Make a realistic plan using only the dates and "
             "times the student provided. "
+            "If the student asks to break a big project into smaller steps, return a short numbered "
+            "list of manageable steps and use only the dates and times provided. "
             "If a needed detail is missing or vague, ask one short clarifying question "
             "instead of guessing. If an assignment is marked missed, suggest the next "
             "available study time and explain that it was rescheduled.\n\n"

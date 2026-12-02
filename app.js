@@ -7,6 +7,7 @@ const availabilityInput = document.querySelector("#availability");
 const plannerDateInput = document.querySelector("#planner-date");
 const plannerTimeInput = document.querySelector("#planner-time");
 const questionInput = document.querySelector("#question");
+const breakProjectButton = document.querySelector("#break-project-button");
 const planButton = document.querySelector("#plan-button");
 const aiStatus = document.querySelector("#ai-status");
 const aiOutput = document.querySelector("#ai-output");
@@ -220,6 +221,11 @@ availabilityInput.addEventListener("input", () => {
 
 plannerDateInput.addEventListener("change", save);
 plannerTimeInput.addEventListener("change", save);
+
+breakProjectButton.addEventListener("click", () => {
+  questionInput.value = "Break my biggest project into smaller steps. Use the due dates, available study times, and minutes I entered. Do not guess missing dates.";
+  questionInput.focus();
+});
 
 planButton.addEventListener("click", async () => {
   save();
