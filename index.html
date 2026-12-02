@@ -48,6 +48,17 @@
             <div><p class="label">YOUR REAL TIME</p><h2>When can you work?</h2></div>
             <span class="clock-mark">◷</span>
           </div>
+          <div class="planner-clock">
+            <div class="planner-clock-heading">
+              <div><p class="label">PLANNER CLOCK</p><h3>What day and time is it?</h3></div>
+              <span class="clock-mark small-clock">⌚</span>
+            </div>
+            <div class="two-fields">
+              <label for="planner-date">Date<input id="planner-date" type="date"></label>
+              <label for="planner-time">Time<input id="planner-time" type="time"></label>
+            </div>
+            <p class="helper clock-helper">The AI will use this date and time when it makes your plan.</p>
+          </div>
           <label class="sr-only" for="availability">Available study times</label>
           <textarea id="availability" rows="5" placeholder="Today: 4:00–4:45 PM&#10;Tomorrow: 6:00–7:00 PM"></textarea>
           <p class="helper">Use simple words. Example: “I have 45 minutes after school today and an hour tomorrow.”</p>

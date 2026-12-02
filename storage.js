@@ -7,6 +7,16 @@
     return date.toISOString().slice(0, 10);
   }
 
+  function currentDate() {
+    const date = new Date();
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  }
+
+  function currentTime() {
+    const date = new Date();
+    return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+  }
+
   function starterData() {
     return {
       assignments: [
@@ -35,7 +45,9 @@
           status: "open"
         }
       ],
-      availability: "Today: 4:00–4:45 PM\nTomorrow: 6:00–7:00 PM\nThursday: 4:00–5:00 PM"
+      availability: "Today: 4:00–4:45 PM\nTomorrow: 6:00–7:00 PM\nThursday: 4:00–5:00 PM",
+      plannerDate: currentDate(),
+      plannerTime: currentTime()
     };
   }
 
@@ -45,7 +57,9 @@
       if (saved && Array.isArray(saved.assignments)) {
         return {
           assignments: saved.assignments,
-          availability: saved.availability || ""
+          availability: saved.availability || "",
+          plannerDate: saved.plannerDate || currentDate(),
+          plannerTime: saved.plannerTime || currentTime()
         };
       }
     } catch (error) {
@@ -57,7 +71,9 @@
   function save(data) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       assignments: data.assignments,
-      availability: data.availability
+      availability: data.availability,
+      plannerDate: data.plannerDate,
+      plannerTime: data.plannerTime
     }));
   }
 

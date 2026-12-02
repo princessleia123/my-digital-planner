@@ -2,6 +2,8 @@ const planner = PlannerStorage.load();
 const assignmentList = document.querySelector("#assignment-list");
 const assignmentForm = document.querySelector("#assignment-form");
 const availabilityInput = document.querySelector("#availability");
+const plannerDateInput = document.querySelector("#planner-date");
+const plannerTimeInput = document.querySelector("#planner-time");
 const questionInput = document.querySelector("#question");
 const planButton = document.querySelector("#plan-button");
 const aiStatus = document.querySelector("#ai-status");
@@ -9,7 +11,9 @@ const aiOutput = document.querySelector("#ai-output");
 const scheduleList = document.querySelector("#schedule-list");
 
 availabilityInput.value = planner.availability;
-document.querySelector("#due-date").value = new Date().toISOString().slice(0, 10);
+plannerDateInput.value = planner.plannerDate;
+plannerTimeInput.value = planner.plannerTime;
+document.querySelector("#due-date").value = planner.plannerDate;
 
 function escapeHtml(value) {
   return String(value)
@@ -27,6 +31,8 @@ function dateLabel(value) {
 
 function save() {
   planner.availability = availabilityInput.value;
+  planner.plannerDate = plannerDateInput.value;
+  planner.plannerTime = plannerTimeInput.value;
   PlannerStorage.save(planner);
 }
 
@@ -128,7 +134,7 @@ assignmentForm.addEventListener("submit", (event) => {
   renderAssignments();
   renderSchedule();
   assignmentForm.reset();
-  document.querySelector("#due-date").value = new Date().toISOString().slice(0, 10);
+  document.querySelector("#due-date").value = planner.plannerDate;
   document.querySelector("#minutes").value = 30;
 });
 
@@ -136,6 +142,9 @@ availabilityInput.addEventListener("input", () => {
   save();
   renderSchedule();
 });
+
+plannerDateInput.addEventListener("change", save);
+plannerTimeInput.addEventListener("change", save);
 
 planButton.addEventListener("click", async () => {
   save();
@@ -152,7 +161,9 @@ planButton.addEventListener("click", async () => {
       body: JSON.stringify({
         question: questionInput.value,
         assignments: planner.assignments,
-        availability: planner.availability
+        availability: planner.availability,
+        plannerDate: planner.plannerDate,
+        plannerTime: planner.plannerTime
       })
     });
     const result = await response.json();

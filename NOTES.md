@@ -15,6 +15,7 @@ The models list returned one name containing “luna”:
 - Done: the local AI server reads the key from `.env`, sends `BRIEF.md` as the AI instructions, and keeps the key off the page.
 - Done: tested the main flow with made-up assignments; a missed math task was rescheduled and a history task was planned.
 - Done: added a simple upcoming schedule that shows the next study time, task, and due date.
+- Done: added editable planner date and time controls that are sent to the AI.
 - Preview: `http://127.0.0.1:8000`
 - After each save point, push it to GitHub.
 - The AI connects through `getKey()`.
