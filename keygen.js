@@ -15,7 +15,7 @@ class KeygenError extends Error {
   }
 }
 
-function readEnv() {
+function readEnvFile() {
   const values = {};
   const text = fs.readFileSync(ENV_PATH, "utf8");
   for (const rawLine of text.split(/\r?\n/)) {
@@ -33,6 +33,27 @@ function readEnv() {
   return values;
 }
 
+function readSettings() {
+  const fromEnvironment = {
+    KEYGEN_URL: process.env.KEYGEN_URL,
+    KEYGEN_TOKEN: process.env.KEYGEN_TOKEN
+  };
+
+  // Vercel must use its encrypted environment variables. Local development
+  // can use the ignored .env file when those variables are not exported.
+  if (process.env.VERCEL || process.env.VERCEL_ENV) return fromEnvironment;
+
+  try {
+    const fromFile = readEnvFile();
+    return {
+      KEYGEN_URL: fromEnvironment.KEYGEN_URL || fromFile.KEYGEN_URL,
+      KEYGEN_TOKEN: fromEnvironment.KEYGEN_TOKEN || fromFile.KEYGEN_TOKEN
+    };
+  } catch (error) {
+    return fromEnvironment;
+  }
+}
+
 function makeUrl(baseUrl) {
   return `${baseUrl.replace(/\/+$/, "")}/api/lookup-key`;
 }
@@ -47,12 +68,7 @@ async function getKey(forceRefresh = false) {
     return cachedKey.apiKey;
   }
 
-  let env;
-  try {
-    env = readEnv();
-  } catch (error) {
-    throw new KeygenError("The MindDo connection settings are missing.", "Create .env with KEYGEN_URL and KEYGEN_TOKEN.");
-  }
+  const env = readSettings();
 
   if (!env.KEYGEN_URL || !env.KEYGEN_TOKEN || env.KEYGEN_URL === "paste-here" || env.KEYGEN_TOKEN === "paste-here") {
     throw new KeygenError("The MindDo connection is not set up yet.", "Put your MindDo URL and token in .env as KEYGEN_URL and KEYGEN_TOKEN.");

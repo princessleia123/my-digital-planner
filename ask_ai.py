@@ -10,7 +10,7 @@ from keygen_client import KeygenError, get_key
 
 
 ROOT = Path(__file__).resolve().parent
-MODEL = "gpt-6-luna"
+MODEL = "gpt-5.6-luna"
 
 
 def response_text(response_data):

@@ -19,6 +19,14 @@ The models list returned one name containing “luna”:
 - After each save point, push it to GitHub.
 - The AI connects through `getKey()`.
 
+## Online with Vercel
+
+- Vercel serves the project page files and runs `api/plan.js` as the server-side AI function.
+- `api/plan.js` calls `getKey()` on the server; the browser receives only the AI answer.
+- Set `KEYGEN_URL` and `KEYGEN_TOKEN` in Vercel Project Settings → Environment Variables.
+- No build command or output-folder setting is needed. `vercel.json` allows up to 60 seconds for the AI function.
+- Keep the local `.env` file ignored; never upload it or put either value in the code.
+
 ## Maybe Later
 
 - Import assignments from Google Classroom or another school system.
