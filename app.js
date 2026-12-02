@@ -1,6 +1,8 @@
 const planner = PlannerStorage.load();
 const assignmentList = document.querySelector("#assignment-list");
 const assignmentForm = document.querySelector("#assignment-form");
+const assignmentSubmit = document.querySelector("#assignment-submit");
+const cancelEditButton = document.querySelector("#cancel-edit");
 const availabilityInput = document.querySelector("#availability");
 const plannerDateInput = document.querySelector("#planner-date");
 const plannerTimeInput = document.querySelector("#planner-time");
@@ -9,6 +11,7 @@ const planButton = document.querySelector("#plan-button");
 const aiStatus = document.querySelector("#ai-status");
 const aiOutput = document.querySelector("#ai-output");
 const scheduleList = document.querySelector("#schedule-list");
+let editingAssignmentId = null;
 
 availabilityInput.value = planner.availability;
 plannerDateInput.value = planner.plannerDate;
@@ -58,6 +61,8 @@ function renderAssignments() {
         </div>
         <div class="assignment-actions">
           <label class="complete-control"><input data-action="complete" data-id="${escapeHtml(assignment.id)}" type="checkbox" aria-label="Mark ${escapeHtml(assignment.title)} complete"> Completed</label>
+          <button class="small-button" data-action="edit" data-id="${escapeHtml(assignment.id)}" type="button">Edit</button>
+          <button class="small-button delete-button" data-action="delete" data-id="${escapeHtml(assignment.id)}" type="button">Delete</button>
           <button class="small-button" data-action="toggle" data-id="${escapeHtml(assignment.id)}" type="button">${missed ? "Unmark missed" : done ? "Mark open" : "Mark missed"}</button>
         </div>
       </article>`;
@@ -110,6 +115,27 @@ assignmentList.addEventListener("click", (event) => {
   if (!button) return;
   const assignment = planner.assignments.find((item) => item.id === button.dataset.id);
   if (!assignment) return;
+  if (button.dataset.action === "edit") {
+    editingAssignmentId = assignment.id;
+    document.querySelector("#title").value = assignment.title;
+    document.querySelector("#subject").value = assignment.subject;
+    document.querySelector("#due-date").value = assignment.dueDate;
+    document.querySelector("#minutes").value = assignment.minutes;
+    assignmentSubmit.textContent = "Save changes";
+    cancelEditButton.hidden = false;
+    assignmentForm.closest("details").open = true;
+    document.querySelector("#title").focus();
+    return;
+  }
+  if (button.dataset.action === "delete") {
+    if (!window.confirm(`Delete “${assignment.title}”?`)) return;
+    planner.assignments = planner.assignments.filter((item) => item.id !== assignment.id);
+    if (editingAssignmentId === assignment.id) resetAssignmentForm();
+    save();
+    renderAssignments();
+    renderSchedule();
+    return;
+  }
   if (assignment.status === "missed") assignment.status = "open";
   else if (assignment.status === "open") assignment.status = "missed";
   else assignment.status = "open";
@@ -149,21 +175,35 @@ assignmentForm.addEventListener("submit", (event) => {
   const minutes = Number(document.querySelector("#minutes").value);
   if (!title || !subject || !dueDate || !minutes) return;
 
-  planner.assignments.unshift({
-    id: "assignment-" + Date.now(),
-    title,
-    subject,
-    dueDate,
-    minutes,
-    status: "open"
-  });
+  if (editingAssignmentId) {
+    const assignment = planner.assignments.find((item) => item.id === editingAssignmentId);
+    if (assignment) Object.assign(assignment, { title, subject, dueDate, minutes });
+  } else {
+    planner.assignments.unshift({
+      id: "assignment-" + Date.now(),
+      title,
+      subject,
+      dueDate,
+      minutes,
+      status: "open"
+    });
+  }
   save();
   renderAssignments();
   renderSchedule();
+  resetAssignmentForm();
+});
+
+function resetAssignmentForm() {
+  editingAssignmentId = null;
   assignmentForm.reset();
   document.querySelector("#due-date").value = planner.plannerDate;
   document.querySelector("#minutes").value = 30;
-});
+  assignmentSubmit.textContent = "Save assignment";
+  cancelEditButton.hidden = true;
+}
+
+cancelEditButton.addEventListener("click", resetAssignmentForm);
 
 availabilityInput.addEventListener("input", () => {
   save();

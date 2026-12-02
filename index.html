@@ -38,7 +38,10 @@
                 <label>Due date<input id="due-date" type="date" required></label>
               </div>
               <label>Minutes needed<input id="minutes" type="number" min="5" max="240" value="30" required></label>
-              <button class="secondary-button" type="submit">Save assignment</button>
+              <div class="form-actions">
+                <button id="assignment-submit" class="secondary-button" type="submit">Save assignment</button>
+                <button id="cancel-edit" class="small-button" type="button" hidden>Cancel edit</button>
+              </div>
             </form>
           </details>
         </div>

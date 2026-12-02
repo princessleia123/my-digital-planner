@@ -49,6 +49,7 @@ h1 { max-width: 620px; margin-bottom: 12px; font-size: clamp(36px, 6vw, 70px); l
 .assignment.done { opacity: .65; }
 .assignment-main { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .assignment-actions { display: flex; align-items: center; gap: 8px; }
+.assignment-actions { flex-wrap: wrap; justify-content: flex-end; }
 .complete-control { display: inline-flex; align-items: center; gap: 5px; color: #5b6179; font-size: 11px; white-space: nowrap; }
 .complete-control input { width: 15px; height: 15px; margin: 0; accent-color: var(--purple); }
 .subject-dot { flex: 0 0 auto; display: grid; place-items: center; width: 33px; height: 33px; border-radius: 10px; background: var(--lavender); color: var(--purple); font-size: 13px; font-weight: 800; }
@@ -59,10 +60,12 @@ h1 { max-width: 620px; margin-bottom: 12px; font-size: clamp(36px, 6vw, 70px); l
 .duration-control span { font-weight: 500; }
 .missed-note { display: inline-block; margin-top: 6px; color: #b84a4a; font-size: 11px; font-weight: 700; }
 .small-button, .secondary-button { border: 0; border-radius: 10px; background: #f0eff8; color: #595975; padding: 9px 10px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.delete-button { color: #a54141; background: #fff0f0; }
 .small-button:hover, .secondary-button:hover { background: #e5e3f4; }
 .add-details { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 17px; }
 .add-details summary { cursor: pointer; color: var(--purple); font-size: 13px; font-weight: 800; }
 .assignment-form { display: grid; gap: 11px; margin-top: 16px; }
+.form-actions { display: flex; align-items: center; gap: 8px; }
 label { color: #4f5671; font-size: 12px; font-weight: 700; }
 input, textarea { width: 100%; margin-top: 6px; border: 1px solid #dfddea; border-radius: 11px; padding: 11px 12px; color: var(--ink); background: #fff; outline: none; }
 input:focus, textarea:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(95,85,217,.12); }
