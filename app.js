@@ -52,6 +52,7 @@ function renderAssignments() {
           <div>
             <h3>${escapeHtml(assignment.title)}</h3>
             <p>${escapeHtml(assignment.subject)} · due ${escapeHtml(dateLabel(assignment.dueDate))} · ${escapeHtml(assignment.minutes)} min</p>
+            <label class="duration-control">How long? <input data-action="minutes" data-id="${escapeHtml(assignment.id)}" type="number" min="5" max="240" value="${escapeHtml(assignment.minutes)}" aria-label="Minutes needed for ${escapeHtml(assignment.title)}"> <span>minutes</span></label>
             ${missed ? '<span class="missed-note">Missed — AI will move it to another time.</span>' : ""}
           </div>
         </div>
@@ -95,7 +96,7 @@ function renderSchedule() {
     return `
       <article class="schedule-item ${missed ? "schedule-missed" : ""}">
         <div class="schedule-time"><strong>${escapeHtml(studyTime.day)}</strong><span>${escapeHtml(studyTime.time)}</span></div>
-        <div class="schedule-task"><strong>${escapeHtml(assignment.title)}</strong><span>${escapeHtml(assignment.subject)} · due ${escapeHtml(dateLabel(assignment.dueDate))}</span></div>
+        <div class="schedule-task"><strong>${escapeHtml(assignment.title)}</strong><span>${escapeHtml(assignment.subject)} · ${escapeHtml(assignment.minutes)} min · due ${escapeHtml(dateLabel(assignment.dueDate))}</span></div>
         ${missed ? '<span class="reschedule-badge">Reschedule</span>' : ""}
       </article>`;
   }).join("");
@@ -109,6 +110,21 @@ assignmentList.addEventListener("click", (event) => {
   if (assignment.status === "missed") assignment.status = "open";
   else if (assignment.status === "open") assignment.status = "missed";
   else assignment.status = "open";
+  save();
+  renderAssignments();
+  renderSchedule();
+});
+
+assignmentList.addEventListener("change", (event) => {
+  const input = event.target.closest("input[data-action=\"minutes\"]");
+  if (!input) return;
+  const assignment = planner.assignments.find((item) => item.id === input.dataset.id);
+  const minutes = Number(input.value);
+  if (!assignment || !Number.isFinite(minutes) || minutes < 5 || minutes > 240) {
+    input.value = assignment?.minutes || 30;
+    return;
+  }
+  assignment.minutes = minutes;
   save();
   renderAssignments();
   renderSchedule();
