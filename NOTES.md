@@ -19,6 +19,7 @@ The models list returned one name containing “luna”:
 - Done: made each assignment's estimated minutes editable and told the AI to follow that estimate.
 - Done: added a Completed checkbox that removes finished assignments from the planner.
 - Done: added Edit and Delete controls for saved assignments, with confirmation before deletion.
+- Done: sorted the assignment list by due date, with missing dates kept at the bottom.
 - Verified: typed a made-up assignment, added available study time, and received an AI plan.
 - Preview: `http://127.0.0.1:8000`
 - After each save point, push it to GitHub.

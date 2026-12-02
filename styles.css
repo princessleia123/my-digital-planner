@@ -44,6 +44,7 @@ h1 { max-width: 620px; margin-bottom: 12px; font-size: clamp(36px, 6vw, 70px); l
 .small-clock { font-size: 25px; }
 .clock-helper { margin: 8px 0 0; }
 .assignment-list { display: grid; gap: 10px; }
+.assignment-sort-note { margin: -7px 0 12px; color: var(--muted); font-size: 12px; }
 .assignment { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
 .assignment.missed { border-color: #ffc8c8; background: #fff9f9; }
 .assignment.done { opacity: .65; }

@@ -45,7 +45,15 @@ function renderAssignments() {
     return;
   }
 
-  assignmentList.innerHTML = planner.assignments.map((assignment) => {
+  const assignmentsByDueDate = [...planner.assignments].sort((first, second) => {
+    const firstDate = String(first.dueDate || "");
+    const secondDate = String(second.dueDate || "");
+    if (!firstDate && secondDate) return 1;
+    if (firstDate && !secondDate) return -1;
+    return firstDate.localeCompare(secondDate);
+  });
+
+  assignmentList.innerHTML = assignmentsByDueDate.map((assignment) => {
     const missed = assignment.status === "missed";
     const done = assignment.status === "done";
     return `
