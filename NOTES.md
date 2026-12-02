@@ -17,6 +17,7 @@ The models list returned one name containing “luna”:
 - Done: added a simple upcoming schedule that shows the next study time, task, and due date.
 - Done: added editable planner date and time controls that are sent to the AI.
 - Done: made each assignment's estimated minutes editable and told the AI to follow that estimate.
+- Verified: typed a made-up assignment, added available study time, and received an AI plan.
 - Preview: `http://127.0.0.1:8000`
 - After each save point, push it to GitHub.
 - The AI connects through `getKey()`.
