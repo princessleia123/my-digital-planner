@@ -2,14 +2,13 @@
 
 ## OpenAI models available from the project key
 
-The models list returned two names containing “luna”:
+The models list returned one name containing “luna”:
 
 - `gpt-5.6-luna`
-- `gpt-6-luna`
 
 ## Version 1
 
-- Selected model: `gpt-6-luna`.
+- Selected model: `gpt-5.6-luna`.
 - Saves on this computer only for now (browser localStorage; no real student data).
 - Start the project with: `python3 server.py`
 - Done: saved the project brief in `BRIEF.md`; Version 1 includes adding assignments, recording available study times, marking a task missed, and asking the AI for a short rescheduled plan.
