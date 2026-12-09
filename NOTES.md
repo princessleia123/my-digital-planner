@@ -21,6 +21,7 @@ The models list returned one name containing “luna”:
 - Done: added Edit and Delete controls for saved assignments, with confirmation before deletion.
 - Done: sorted the assignment list by due date, with missing dates kept at the bottom.
 - Done: added a quick prompt for breaking a big project into smaller numbered steps.
+- Done: made the big-project helper clearly visible above the AI question.
 - Verified: the AI broke a made-up science project into a short numbered plan.
 - Verified: typed a made-up assignment, added available study time, and received an AI plan.
 - Preview: `http://127.0.0.1:8000`
